@@ -136,7 +136,6 @@ elif page=="Contact":
         st.markdown("<div class='info'><strong>Professional profiles</strong><span>Explore my projects, repositories and professional background.</span></div>",unsafe_allow_html=True)
         st.link_button("LinkedIn ↗",LINKEDIN,use_container_width=True)
         st.link_button("GitHub ↗",GITHUB,use_container_width=True)
-    st.info("To add your resume, place Margi_Shah_Resume.pdf beside app.py and add a Streamlit download_button.")
 
 st.write("")
 st.markdown("<div class='footer'>MARGI SHAH · DATA & BI PORTFOLIO · 2026</div>",unsafe_allow_html=True)
