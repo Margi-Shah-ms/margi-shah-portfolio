@@ -3,48 +3,77 @@ import streamlit as st
 st.set_page_config(
     page_title="Margi Shah | Data Analyst Portfolio",
     page_icon="📊",
-    layout="wide",
-    initial_sidebar_state="expanded"
+    layout="wide"
 )
 
-st.markdown("""
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+with st.sidebar:
+    st.title("Margi Shah")
+    st.caption("BSc Data Science Graduate | Aspiring Data Analyst")
+    st.write("📍 India")
+    st.success("Open to Data Analyst & BI roles")
+    st.divider()
+    st.subheader("Connect")
+    st.link_button("LinkedIn", "https://www.linkedin.com/in/margi-shah-18843833b/", use_container_width=True)
+    st.link_button("GitHub", "https://github.com/Margi-Shah-ms", use_container_width=True)
+    st.link_button("Streamlit Profile", "https://share.streamlit.io/user/margi-shah-ms", use_container_width=True)
+    st.write("📧 shahmargi881@gmail.com")
 
-    html, body, [class*="css"] {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-    }
+st.title("Hi, I'm Margi Shah")
+st.subheader("BSc Data Science Graduate | Aspiring Data Analyst")
+st.write(
+    "I enjoy exploring data, finding meaningful patterns, and turning raw information "
+    "into clear insights using Python, SQL, Power BI, and Excel."
+)
 
-    .main {
-        padding-top: 1.2rem;
-    }
+c1, c2, c3 = st.columns(3)
+c1.metric("Focus", "Data & BI Analytics")
+c2.metric("Core Stack", "Python • SQL • Power BI")
+c3.metric("Spreadsheets & Viz", "Excel • Matplotlib")
 
-    .hero-box {
-        background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(16, 185, 129, 0.10));
-        border: 1px solid rgba(96, 165, 250, 0.30);
-        border-radius: 18px;
-        padding: 2.2rem 2rem;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
-    }
+st.divider()
+st.header("Skills & Tools")
 
-    .role-pill {
-        display: inline-block;
-        background: rgba(59, 130, 246, 0.18);
-        color: #93C5FD;
-        border: 1px solid rgba(96, 165, 250, 0.35);
-        padding: 0.3rem 0.85rem;
-        border-radius: 999px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        margin-bottom: 0.9rem;
-    }
+s1, s2, s3 = st.columns(3)
+with s1:
+    with st.container(border=True):
+        st.subheader("Programming & Data Science")
+        st.write("Python, NumPy, Pandas, SciPy, Matplotlib, Seaborn, Plotly, Scikit-learn")
+with s2:
+    with st.container(border=True):
+        st.subheader("Data Analytics & BI")
+        st.write("Microsoft Excel, SQL, PostgreSQL, Power BI, Data Cleaning, Statistical Analysis")
+with s3:
+    with st.container(border=True):
+        st.subheader("Development Tools")
+        st.write("Jupyter Notebook, VS Code, GitHub, Anaconda, Streamlit")
 
-    .hero-title {
-        font-size: 2.4rem;
-        font-weight: 800;
-        line-height: 1.15;
-        margin: 0 0 0.6rem 0;
-        background: linear-gradient(90deg, #FFFFFF 0%, #93C5FD 60%, #6EE7B7 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+st.divider()
+st.header("Featured Projects")
+
+filter_choice = st.radio(
+    "Filter by tool",
+    ["All", "Python & Streamlit", "Power BI", "Excel"],
+    horizontal=True
+)
+
+if filter_choice in ("All", "Python & Streamlit"):
+    with st.container(border=True):
+        st.subheader("Interactive Data Visualization & Analysis App")
+        st.write("Built an interactive web app in Python using Matplotlib and Streamlit to explore and visualize data.")
+        st.link_button("Open Live App", "https://testpython-8fpx77gfslvzzqrh46dymw.streamlit.app/")
+
+if filter_choice in ("All", "Power BI"):
+    with st.container(border=True):
+        st.subheader("Business Intelligence & Interactive Dashboards")
+        st.write("Power BI projects focused on KPIs, trend tracking, and data-driven decision support.")
+        st.link_button("View BI Projects on GitHub", "https://github.com/Margi-Shah-ms/BI_PROJECTS")
+
+if filter_choice in ("All", "Excel"):
+    with st.container(border=True):
+        st.subheader("Hospital Operations & Patient Analytics Dashboard")
+        st.write("Excel dashboard designed to organize healthcare data and monitor operational and patient metrics.")
+        st.link_button("View Hospital Dashboard on GitHub", "https://github.com/Margi-Shah-ms/Excel_Projects/tree/main/hospital_dashboard")
+
+st.divider()
+st.header("Get In Touch")
+st.code("shahmargi881@gmail.com", language=None)
