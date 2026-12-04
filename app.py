@@ -59,40 +59,45 @@ SKILLS = {
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-.stApp{background:#f6f5f1;color:#17263c;font-family:'DM Sans',sans-serif}
-.stApp p,.stApp li,.stApp label{color:#33445c}
-.block-container{max-width:1150px;padding-top:3rem;padding-bottom:3rem}
-h1,h2,h3{font-family:'Playfair Display',serif!important;color:#17263c!important}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+.stApp{background:#f5faf9;color:#12312e;font-family:'Inter',sans-serif}
+.stApp p,.stApp li,.stApp label{color:#3d5652}
+[data-testid="stHeader"]{background:transparent}
+.block-container{max-width:1100px;padding-top:3.5rem;padding-bottom:3rem}
+h1,h2,h3{font-family:'Inter',sans-serif!important;color:#12312e!important}
 
-[data-testid="stSidebar"]{background:#17263c}
-[data-testid="stSidebar"] h1,[data-testid="stSidebar"] p,[data-testid="stSidebar"] label{color:#f6f5f1!important}
-[data-testid="stSidebar"] a{background:#263d59;border:1px solid #49617d}
+/* Saare buttons: dark mode mein bhi black nahi honge */
+[data-testid^="stBaseButton"],[data-testid^="stBaseLinkButton"]{background:#fff!important;border:1.5px solid #0f766e!important;border-radius:99px!important}
+[data-testid^="stBaseButton"] *,[data-testid^="stBaseLinkButton"] *{color:#0f766e!important;font-weight:600}
+[data-testid$="-primary"]{background:#0f766e!important}
+[data-testid$="-primary"] *{color:#fff!important}
+[data-testid^="stBaseButton"]:hover,[data-testid^="stBaseLinkButton"]:hover{box-shadow:0 4px 14px #0f766e40}
+[data-testid="stCode"] pre,[data-testid="stCode"] code{background:#e6f4f1!important;color:#12312e!important}
 
-.hero{background:linear-gradient(135deg,#17263c 0%,#2c4a6b 100%);padding:3rem;border-radius:24px;margin-bottom:1rem}
-.hero h1{color:#fff!important;font-size:clamp(2.4rem,5vw,4rem);line-height:1.1;margin:.4rem 0}
-.hero p{color:#d8e1eb!important;font-size:1.05rem;line-height:1.7;max-width:680px}
-.hero .eyebrow{color:#a9c4dc}
-.tag{display:inline-block;padding:6px 13px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff30;color:#e8f0f7;font-size:.8rem;margin:4px 6px 0 0}
+.brand{font-weight:800;font-size:1.25rem;color:#12312e;text-align:center}
+.hero{background:linear-gradient(135deg,#0f766e,#134e4a);padding:3.2rem 2rem;border-radius:24px;text-align:center;margin:.5rem 0 1rem}
+.hero h1{color:#fff!important;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.15}
+.hero p{color:#d9f3ee!important;line-height:1.7;max-width:650px;margin:0 auto 1rem}
+.hero .eyebrow{color:#fcd34d}
+.tag{display:inline-block;padding:6px 13px;border-radius:99px;background:#ffffff1f;color:#fff;font-size:.8rem;margin:4px}
 
-.eyebrow{color:#426b91;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.title{font-family:'Playfair Display',serif;font-size:2rem;color:#17263c;margin:.2rem 0 1rem}
-.card,.info{background:#fff;border:1px solid #e4e8ed;border-radius:16px;padding:1.3rem;box-shadow:0 5px 18px #17263c0a}
-.card{min-height:215px;border-top:4px solid #426b91;margin-bottom:.4rem}
-.card h3{font-size:1.15rem;margin:.4rem 0}
-.card p,.info span{color:#64748b!important;font-size:.92rem;line-height:1.6}
-.info{margin-bottom:1rem}
-.info strong{display:block;margin-bottom:.4rem;color:#17263c}
-.tech{display:inline-block;background:#eef3f7;color:#365775;padding:4px 9px;border-radius:7px;font-size:.74rem;margin:3px 4px 0 0}
-.footer{text-align:center;color:#718096;border-top:1px solid #e1e6eb;padding-top:1.5rem;margin-top:3rem;font-size:.82rem}
-[data-testid="stBaseButton-primary"]{background:#426b91!important;border-color:#426b91!important}
-[data-testid="stBaseButton-primary"] p{color:#fff!important}
+.eyebrow{color:#0f766e;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.title{font-size:1.9rem;font-weight:800;color:#12312e;margin:.2rem 0 1rem}
+.card,.info{background:#fff;border:1px solid #d5e8e4;border-radius:18px;padding:1.3rem;box-shadow:0 6px 20px #0f766e0f}
+.card{min-height:235px;border-left:5px solid #f59e0b;margin-bottom:.4rem}
+.card h3{font-size:1.1rem;margin:.4rem 0}
+.card p,.info span{color:#5b736f!important;font-size:.92rem;line-height:1.6}
+.info{margin-bottom:.6rem;min-height:125px}
+.info strong{display:block;margin-bottom:.4rem;color:#12312e}
+.tech{display:inline-block;background:#e6f4f1;color:#0f5f58;padding:4px 10px;border-radius:99px;font-size:.74rem;margin:3px 4px 0 0}
+.footer{text-align:center;color:#6b827e;border-top:1px solid #d5e8e4;padding-top:1.5rem;margin-top:3rem;font-size:.82rem}
 </style>
 """, unsafe_allow_html=True)
 
 
-def go_to(page):
+def go_to(page, category="All"):
     st.session_state.page = page
+    st.session_state.category = category
 
 
 def heading(eyebrow, title):
@@ -137,15 +142,23 @@ def home_page():
     b.button("Contact me", on_click=go_to, args=("Contact",), width="stretch")
 
     st.write("")
-    heading("What I do", "From raw data to decisions")
+    heading("Browse by subject", "Choose a subject to explore")
     areas = [
-        ("📊 Dashboards & BI", "Reports and dashboards in Power BI and Excel."),
-        ("🔍 Data Analysis", "Cleaning and exploring data with SQL, Python and Pandas."),
-        ("🤖 Machine Learning", "Foundational workflows such as customer segmentation."),
+        ("Power BI", "📊", "Interactive business reports."),
+        ("Machine Learning", "🤖", "Customer segmentation work."),
+        ("SQL", "🗄️", "Database queries and design."),
+        ("Python", "🐍", "Data apps and visualization."),
+        ("Excel", "📗", "Dashboards and analysis."),
     ]
-    for col, (title, text) in zip(st.columns(3), areas):
-        with col:
-            info_box(title, text)
+    areas.append(("All", "📁", "Every project in one place."))
+    for start in range(0, len(areas), 3):
+        for col, (name, icon, text) in zip(st.columns(3), areas[start:start + 3]):
+            count = len([p for p in PROJECTS if name in ("All", p["category"])])
+            label = "All projects" if name == "All" else name
+            with col:
+                info_box(f"{icon} {label}", text)
+                st.button(f"View {count} project{'s' if count != 1 else ''} →", key=f"subject_{name}",
+                          on_click=go_to, args=("Projects", name), width="stretch")
 
     st.write("")
     heading("Selected work", "Featured projects")
@@ -171,8 +184,13 @@ def about_page():
 
 
 def projects_page():
+    st.session_state.setdefault("category", "All")
     heading("Portfolio", "Explore my projects")
-    category = st.radio("Filter projects", CATEGORIES, horizontal=True)
+    category = st.session_state.category
+    with st.container(horizontal=True):
+        for name in CATEGORIES:
+            st.button(name, key=f"filter_{name}", type="primary" if name == category else "secondary",
+                      on_click=go_to, args=("Projects", name))
     selected = [p for p in PROJECTS if category in ("All", p["category"])]
     st.caption(f"Showing {len(selected)} of {len(PROJECTS)} projects")
     show_projects(selected)
@@ -199,14 +217,14 @@ def contact_page():
         st.link_button("GitHub ↗", GITHUB, width="stretch")
 
 
-with st.sidebar:
-    st.title("MS.")
-    st.markdown("**MARGI SHAH**  \nData & Business Intelligence")
-    st.divider()
-    page = st.radio("Navigation", PAGES, key="page", label_visibility="collapsed")
-    st.divider()
-    st.link_button("LinkedIn ↗", LINKEDIN, width="stretch")
-    st.link_button("GitHub ↗", GITHUB, width="stretch")
+st.session_state.setdefault("page", "Home")
+page = st.session_state.page
+
+st.markdown("<div class='brand'>MARGI SHAH</div>", unsafe_allow_html=True)
+with st.container(horizontal=True, horizontal_alignment="center"):
+    for name in PAGES:
+        st.button(name, key=f"nav_{name}", type="primary" if name == page else "secondary",
+                  on_click=go_to, args=(name,))
 
 {"Home": home_page, "About": about_page, "Projects": projects_page,
  "Skills": skills_page, "Contact": contact_page}[page]()
