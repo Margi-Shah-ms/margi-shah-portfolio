@@ -3,7 +3,7 @@ import streamlit as st
 st.set_page_config(
     page_title="Margi Shah | Data Analyst Portfolio",
     page_icon="📊",
-    layout="wide"
+    layout="wide",
 )
 
 with st.sidebar:
@@ -13,9 +13,21 @@ with st.sidebar:
     st.success("Open to Data Analyst & BI roles")
     st.divider()
     st.subheader("Connect")
-    st.link_button("LinkedIn", "https://www.linkedin.com/in/margi-shah-18843833b/", use_container_width=True)
-    st.link_button("GitHub", "https://github.com/Margi-Shah-ms", use_container_width=True)
-    st.link_button("Streamlit Profile", "https://share.streamlit.io/user/margi-shah-ms", use_container_width=True)
+    st.link_button(
+        "LinkedIn",
+        "https://www.linkedin.com/in/margi-shah-18843833b/",
+        use_container_width=True,
+    )
+    st.link_button(
+        "GitHub",
+        "https://github.com/Margi-Shah-ms",
+        use_container_width=True,
+    )
+    st.link_button(
+        "Streamlit Profile",
+        "https://share.streamlit.io/user/margi-shah-ms",
+        use_container_width=True,
+    )
     st.write("📧 shahmargi881@gmail.com")
 
 st.title("Hi, I'm Margi Shah")
@@ -52,27 +64,59 @@ st.header("Featured Projects")
 
 filter_choice = st.radio(
     "Filter by tool",
-    ["All", "Python & Streamlit", "Power BI", "Excel"],
-    horizontal=True
+    ["All", "Machine Learning", "Python & Streamlit", "Power BI", "Excel"],
+    horizontal=True,
 )
+
+if filter_choice in ("All", "Machine Learning", "Python & Streamlit"):
+    with st.container(border=True):
+        st.subheader("Customer Segmentation & Feedback Analysis (GMM)")
+        st.write(
+            "Segmented customers using Gaussian Mixture Models (GMM), AIC/BIC cluster selection, "
+            "PCA visualization, and feedback keyword analysis in an interactive Streamlit app."
+        )
+        col_btn1, col_btn2 = st.columns([1, 1])
+        with col_btn1:
+            st.link_button(
+                "Open Live App",
+                "https://mlproject-yksfb7tsumxo42apbxx7fq.streamlit.app/",
+            )
+        with col_btn2:
+            st.link_button(
+                "View on GitHub",
+                "https://github.com/Margi-Shah-ms/ML_Project/tree/main/GMM",
+            )
 
 if filter_choice in ("All", "Python & Streamlit"):
     with st.container(border=True):
         st.subheader("Interactive Data Visualization & Analysis App")
-        st.write("Built an interactive web app in Python using Matplotlib and Streamlit to explore and visualize data.")
-        st.link_button("Open Live App", "https://testpython-8fpx77gfslvzzqrh46dymw.streamlit.app/")
+        st.write(
+            "Built an interactive web app in Python using Matplotlib and Streamlit to explore and visualize data."
+        )
+        st.link_button(
+            "Open Live App",
+            "https://testpython-8fpx77gfslvzzqrh46dymw.streamlit.app/",
+        )
 
 if filter_choice in ("All", "Power BI"):
     with st.container(border=True):
         st.subheader("Business Intelligence & Interactive Dashboards")
         st.write("Power BI projects focused on KPIs, trend tracking, and data-driven decision support.")
-        st.link_button("View BI Projects on GitHub", "https://github.com/Margi-Shah-ms/BI_PROJECTS")
+        st.link_button(
+            "View BI Projects on GitHub",
+            "https://github.com/Margi-Shah-ms/BI_PROJECTS",
+        )
 
 if filter_choice in ("All", "Excel"):
     with st.container(border=True):
         st.subheader("Hospital Operations & Patient Analytics Dashboard")
-        st.write("Excel dashboard designed to organize healthcare data and monitor operational and patient metrics.")
-        st.link_button("View Hospital Dashboard on GitHub", "https://github.com/Margi-Shah-ms/Excel_Projects/tree/main/hospital_dashboard")
+        st.write(
+            "Excel dashboard designed to organize healthcare data and monitor operational and patient metrics."
+        )
+        st.link_button(
+            "View Hospital Dashboard on GitHub",
+            "https://github.com/Margi-Shah-ms/Excel_Projects/tree/main/hospital_dashboard",
+        )
 
 st.divider()
 st.header("Get In Touch")
