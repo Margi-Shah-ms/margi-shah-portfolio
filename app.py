@@ -6,11 +6,15 @@ GITHUB = "https://github.com/Margi-Shah-ms"
 LINKEDIN = "https://www.linkedin.com/in/margi-shah-18843833b/"
 EMAIL = "shahmargi881@gmail.com"
 EXCEL_REPO = f"{GITHUB}/Excel_Projects"
+SUPPLY_CHAIN_REPO = f"{GITHUB}/Supply_Chain_BI_SQL"
 PAGES = ["Home", "About", "Projects", "Skills", "Contact"]
-CATEGORIES = ["All", "Power BI", "Machine Learning", "SQL", "Python", "Excel"]
+CATEGORIES = ["All", "BI + SQL", "Power BI", "Machine Learning", "SQL", "Python", "Excel"]
 
-# "featured": True wale projects hi Home page par dikhte hain
 PROJECTS = [
+    {"name": "DataCo Smart Supply Chain Analytics", "category": "BI + SQL", "featured": True, "highlight": True,
+     "description": "End-to-end PostgreSQL validation and 3-page dark glassmorphism Power BI dashboard covering $36.78M sales, 15% margin gap analysis, express shipping delays, and TRANSFER fraud/cancellation risk.",
+     "tools": ["BI + SQL", "PostgreSQL", "Power BI", "DAX"],
+     "url": SUPPLY_CHAIN_REPO},
     {"name": "Superstore Sales & Profit Analysis", "category": "Power BI", "featured": True,
      "description": "An interactive report exploring sales and profit performance.",
      "tools": ["Power BI", "DAX", "Visualization"],
@@ -58,7 +62,7 @@ PROJECTS = [
 SKILLS = {
     "Programming & data science": ["Python", "NumPy", "Pandas", "SciPy", "Matplotlib", "Seaborn", "Plotly", "Scikit-learn"],
     "Analytics & databases": ["SQL", "PostgreSQL", "Data Cleaning", "Exploratory Data Analysis", "Statistical Analysis"],
-    "Business intelligence": ["Microsoft Excel", "Power BI", "KPI Reporting", "Dashboard Design", "Data Visualization"],
+    "Business intelligence": ["Microsoft Excel", "Power BI", "DAX", "KPI Reporting", "Dashboard Design", "Data Visualization"],
     "Tools & workflow": ["Jupyter Notebook", "VS Code", "GitHub", "Anaconda", "Streamlit"],
 }
 
@@ -90,6 +94,9 @@ h1,h2,h3{font-family:'Inter',sans-serif!important;color:#12312e!important}
 .title{font-size:1.9rem;font-weight:800;color:#12312e;margin:.2rem 0 1rem}
 .card,.info{background:#fff;border:1px solid #d5e8e4;border-radius:18px;padding:1.3rem;box-shadow:0 6px 20px #0f766e0f}
 .card{min-height:235px;border-left:5px solid #f59e0b;margin-bottom:.4rem}
+.card.featured-hybrid{background:linear-gradient(180deg,#ffffff 0%,#f0fdfa 100%);border:1.5px solid #0f766e;border-left:6px solid #0f766e}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.badge-hybrid{display:inline-block;background:#112A3E;color:#00E5FF;padding:3px 10px;border-radius:99px;font-size:.7rem;font-weight:700;letter-spacing:.06em}
 .card h3{font-size:1.1rem;margin:.4rem 0}
 .card p,.info span{color:#5b736f!important;font-size:.92rem;line-height:1.6}
 .info{margin-bottom:.6rem;min-height:125px}
@@ -118,12 +125,13 @@ def tags(items, css_class="tech"):
 
 
 def show_projects(items):
-    # Har row alag banti hai taaki mobile par order sahi rahe
     for start in range(0, len(items), 2):
         for col, p in zip(st.columns(2, gap="large"), items[start:start + 2]):
             with col:
+                card_cls = "card featured-hybrid" if p.get("highlight") else "card"
+                ribbon = "<span class='badge-hybrid'>BI + SQL</span>" if p.get("highlight") else ""
                 st.markdown(
-                    f"<div class='card'><div class='eyebrow'>{p['category']}</div>"
+                    f"<div class='{card_cls}'><div class='card-top'><div class='eyebrow'>{p['category']}</div>{ribbon}</div>"
                     f"<h3>{p['name']}</h3><p>{p['description']}</p>{tags(p['tools'])}</div>",
                     unsafe_allow_html=True,
                 )
@@ -149,6 +157,7 @@ def home_page():
     st.write("")
     heading("Browse by subject", "Choose a subject to explore")
     areas = [
+        ("BI + SQL", "🧩", "End-to-end SQL + BI case studies."),
         ("Power BI", "📊", "Interactive business reports."),
         ("Machine Learning", "🤖", "Customer segmentation work."),
         ("SQL", "🗄️", "Database queries and design."),
@@ -234,4 +243,4 @@ with st.container(horizontal=True, horizontal_alignment="center"):
 {"Home": home_page, "About": about_page, "Projects": projects_page,
  "Skills": skills_page, "Contact": contact_page}[page]()
 
-st.markdown("<div class='footer'>MARGI SHAH · DATA & BI PORTFOLIO · 2026</div>", unsafe_allow_html=True)
+st.markdown("<div class='footer'>MARGI SHAH · DATA & BI PORTFOLIO · 2027</div>", unsafe_allow_html=True)
